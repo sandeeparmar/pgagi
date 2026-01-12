@@ -13,7 +13,8 @@ import Header from '../components/layout/Header'
 import FeedSection from '../components/sections/FeedSection'
 import TrendingSection from '../components/sections/TrendingSection'
 import FavoritesSection from '../components/sections/FavoritesSection'
-import { ContentItem, Category } from '../types/content'
+import { ContentItem } from '../types/content'
+import { Category } from '../store/slices/preferencesSlice'
 
 const Dashboard = () => {
   const dispatch = useAppDispatch()
@@ -59,7 +60,7 @@ const Dashboard = () => {
 
       return items.filter((item) => {
         if (item.type === 'news' && item.category) {
-          return categories.includes(item.category)
+          return categories.includes(item.category as Category)
         }
         return true
       })

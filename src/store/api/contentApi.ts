@@ -305,8 +305,8 @@ export const contentApi = createApi({
       providesTags: ['Social'],
     }),
 
-    getYouTubeVideos: builder.query<ContentItem[], { query?: string; page?: number; maxResults?: number }>({
-      queryFn: async ({ query, page = 1, maxResults = 10 }) => {
+    getYouTubeVideos: builder.query<ContentItem[], { query?: string; maxResults?: number }>({
+      queryFn: async ({ query, maxResults = 10 }) => {
         try {
           if (!YOUTUBE_API_KEY) {
             // Return mock data if API key is not available

@@ -38,8 +38,9 @@ const Header = () => {
     { skip: !debouncedSearchQuery || debouncedSearchQuery.length < 2 }
   )
 
-  // ✅ normalize user shape (important)
-  const displayUser = authUser
+  // Normalize user shape so avatar is always optional but present on the type
+  type DisplayUser = { name: string; email: string; avatar?: string }
+  const displayUser: DisplayUser | null = authUser
     ? { ...user, ...authUser }
     : user
 
@@ -82,11 +83,11 @@ const Header = () => {
             onClick={() => navigate('/profile')}
             className="flex items-center gap-2 bg-[#181818] px-4 py-2 rounded-full"
           >
-            {displayUser.avatar ? (
+            {displayUser?.avatar ? (
               <img src={displayUser.avatar} className="w-8 h-8 rounded-full" />
             ) : (
               <div className="w-8 h-8 bg-green-500 rounded-full flex items-center justify-center">
-                {displayUser.name[0].toUpperCase()}
+                {(displayUser.name || 'U')[0].toUpperCase()}
               </div>
             )}
             <span>{displayUser.name.split(' ')[0]}</span>
